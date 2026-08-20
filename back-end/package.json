@@ -9,7 +9,7 @@
   "engines": {
     "node": ">=22.12"
   },
-    "scripts": {
+  "scripts": {
     "build": "npx prisma generate && nest build && cp -r src/generated dist/src/generated",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
@@ -25,10 +25,11 @@
     "seed": "npx prisma migrate deploy && npx tsx ./seed.ts"
   },
   "dependencies": {
+    "@nestjs/cli": "^11.0.0",
     "@nestjs/common": "^11.0.1",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.1.18",
-    "@nestjs/cli": "^11.0.0",
+    "@nestjs/throttler": "^6.5.0",
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "axios": "^1.15.0",
@@ -37,8 +38,8 @@
     "multer": "^2.1.1",
     "prisma": "^7.7.0",
     "reflect-metadata": "^0.2.2",
-    "typescript": "^6.0.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "typescript": "^6.0.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
