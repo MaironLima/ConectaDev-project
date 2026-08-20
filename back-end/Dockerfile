@@ -6,11 +6,14 @@ WORKDIR /app
 # Copia arquivos de dependência
 COPY package*.json ./
 
-# Instala as dependências do projeto
+# Instala todas as dependências
 RUN npm install
 
-# Copia o restante do código-fonte
+# Copia o restante do código-fonte (incluindo a pasta /prisma)
 COPY . .
+
+# Gera os tipos do Prisma Client
+RUN npx prisma generate
 
 # Compila o projeto NestJS para produção (gera a pasta /dist)
 RUN npm run build
@@ -18,5 +21,5 @@ RUN npm run build
 # Expõe a porta padrão do NestJS
 EXPOSE 3000
 
-# Executa a versão compilada em produção
-CMD ["node", "dist/main.js"]
+# Executa as migrações no banco e inicia o servidor
+CMD ["sh", "-c", "npx prisma db push && node dist/main.js"]
