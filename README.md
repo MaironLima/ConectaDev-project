@@ -1,7 +1,7 @@
 # Hosted Images
 
 Fullstack platform for image publishing, database integration, and dynamic content visualization.  
-- **Backend and database:** Railway  
+- **Backend and database:** Oracle Virtual Machine + Docker  
 - **Frontend:** [Vercel - hosted-images.vercel.app](https://hosted-images.vercel.app)
 
 ---
@@ -16,7 +16,7 @@ Fullstack platform for image publishing, database integration, and dynamic conte
 
 - **Backend:** Node.js, NestJS, Prisma ORM, PostgreSQL  
 - **Frontend:** React, Vite, TailwindCSS  
-- **Hosting:** [Railway](https://railway.app/) (API & DB), [Vercel](https://vercel.com/) (Frontend)  
+- **Hosting:** Oracle Virtual Machine + Docker (API & DB), [Vercel](https://vercel.com/) (Frontend)  
 - **Others:** TypeScript, Cloudinary (image uploads)
 
 ---
@@ -31,7 +31,7 @@ Fullstack platform for image publishing, database integration, and dynamic conte
 
 2. **Set up environment variables**
 
-   - In the backend, copy `.env.example` to `.env` and set your Railway and Cloudinary credentials.
+   - In the backend, copy `.env.example` to `.env` and set your database and Cloudinary credentials.
 
 3. **Install dependencies**
 
@@ -69,9 +69,12 @@ Fullstack platform for image publishing, database integration, and dynamic conte
 
 ## 🏗️ Deploy
 
-- **Backend + Database:**  
-  - Set up a Railway project, connect the repository, and configure environment variables.
-  - Railway automatically creates and connects a PostgreSQL database to the backend.
+- **Backend + Database (Oracle VM + Docker):**  
+  - Provision an Oracle Cloud Virtual Machine.
+  - Install Docker and Docker Compose on the VM.
+  - Configure environment variables for backend and database containers.
+  - Build and run the services using Docker Compose.
+  - Expose and secure the backend port (and reverse proxy if applicable).
 
 - **Frontend:**  
   - Deploy the `front-end` folder directly to Vercel.
@@ -88,8 +91,8 @@ Fullstack platform for image publishing, database integration, and dynamic conte
 - Image upload and visualization
 - Post publishing
 - Backend-frontend integration
-- PostgreSQL database (Railway)
-- Continuous deployment (Railway and Vercel)
+- PostgreSQL database (Docker on Oracle VM)
+- Continuous deployment (Oracle VM and Vercel)
 
 ---
 
