@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-db_hosted_images}
+      POSTGRES_USER: ${POSTGRES_USER:-user_hosted_images}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./back-end
+    restart: always
+    ports:
+      - "3001:3000"
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-user_hosted_images}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-db_hosted_images}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:?defina CLOUDINARY_CLOUD_NAME no .env}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:?defina CLOUDINARY_API_KEY no .env}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:?defina CLOUDINARY_API_SECRET no .env}
+      CLOUDINARY_URL: cloudinary://${CLOUDINARY_API_KEY}:${CLOUDINARY_API_SECRET}@${CLOUDINARY_CLOUD_NAME}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

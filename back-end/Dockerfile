@@ -22,4 +22,4 @@ RUN npm run build
 EXPOSE 3000
 
 # Executa as migrações no banco e inicia o servidor
-CMD ["sh", "-c", "npx prisma db push && node dist/main.js"]
+CMD ["sh", "-c", "npx prisma db push && if [ -f dist/main.js ]; then node dist/main.js; else node dist/src/main.js; fi"]
